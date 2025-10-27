@@ -8,6 +8,8 @@ use winit::{
 const SHADER_SOURCE: &str = r#"
 @vertex
 fn vs_main(@builtin(vertex_index) in_vertex_index: u32) -> @builtin(position) vec4<f32> {
+    // Generate triangle vertices procedurally from vertex index
+    // Index 0: (-1, -1), Index 1: (1, -1), Index 2: (-1, 1)
     let x = f32(i32(in_vertex_index) - 1);
     let y = f32(i32(in_vertex_index & 1u) * 2 - 1);
     return vec4<f32>(x, y, 0.0, 1.0);
@@ -66,15 +68,27 @@ impl<'window> State<'window> {
             .iter()
             .copied()
             .find(|f| f.is_srgb())
-            .unwrap_or(surface_caps.formats[0]);
+            .unwrap_or_else(|| {
+                surface_caps
+                    .formats
+                    .first()
+                    .copied()
+                    .expect("Surface has no supported formats")
+            });
 
         let config = wgpu::SurfaceConfiguration {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             format: surface_format,
             width: size.width,
             height: size.height,
-            present_mode: surface_caps.present_modes[0],
-            alpha_mode: surface_caps.alpha_modes[0],
+            present_mode: *surface_caps
+                .present_modes
+                .first()
+                .expect("Surface has no present modes"),
+            alpha_mode: *surface_caps
+                .alpha_modes
+                .first()
+                .expect("Surface has no alpha modes"),
             view_formats: vec![],
             desired_maximum_frame_latency: 2,
         };

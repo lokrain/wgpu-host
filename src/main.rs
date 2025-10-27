@@ -53,15 +53,27 @@ impl<'window> State<'window> {
             .iter()
             .copied()
             .find(|f| f.is_srgb())
-            .unwrap_or(surface_caps.formats[0]);
+            .unwrap_or_else(|| {
+                surface_caps
+                    .formats
+                    .first()
+                    .copied()
+                    .expect("Surface has no supported formats")
+            });
 
         let config = wgpu::SurfaceConfiguration {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             format: surface_format,
             width: size.width,
             height: size.height,
-            present_mode: surface_caps.present_modes[0],
-            alpha_mode: surface_caps.alpha_modes[0],
+            present_mode: *surface_caps
+                .present_modes
+                .first()
+                .expect("Surface has no present modes"),
+            alpha_mode: *surface_caps
+                .alpha_modes
+                .first()
+                .expect("Surface has no alpha modes"),
             view_formats: vec![],
             desired_maximum_frame_latency: 2,
         };
