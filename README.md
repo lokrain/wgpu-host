@@ -8,6 +8,7 @@ A minimal WebGPU starter template using Rust and the `wgpu` library.
 - **Modern Graphics**: Uses WebGPU API through the wgpu-rs library
 - **Simple Setup**: Minimal boilerplate to get started with GPU programming
 - **Window Management**: Integrated with winit for cross-platform windowing
+- **Examples**: Includes a triangle rendering example with shaders
 
 ## Prerequisites
 
@@ -18,8 +19,14 @@ A minimal WebGPU starter template using Rust and the `wgpu` library.
 
 ### Build and Run
 
+Run the basic application (displays a blue background):
 ```bash
 cargo run
+```
+
+Run the triangle example (displays a pink triangle):
+```bash
+cargo run --example triangle
 ```
 
 ### Build for Release
@@ -34,28 +41,36 @@ cargo build --release
 wgpu-host/
 ├── src/
 │   └── main.rs          # Main application with WebGPU initialization
+├── examples/
+│   └── triangle.rs      # Example showing triangle rendering with shaders
 ├── Cargo.toml           # Project dependencies and configuration
 └── README.md            # This file
 ```
 
 ## What's Included
 
-This starter template includes:
+### Basic Application (`main.rs`)
+- WebGPU initialization: Sets up instance, adapter, device, and queue
+- Window creation using winit
+- Surface configuration for rendering
+- Render loop with clear color (dark blue background)
+- Window event handling (resize, close)
 
-1. **WebGPU Initialization**: Sets up a WebGPU instance, adapter, device, and queue
-2. **Window Creation**: Creates a window using winit
-3. **Surface Configuration**: Configures a surface for rendering
-4. **Render Loop**: Basic event loop with clear color rendering
-5. **Window Events**: Handles resize events and window close
+### Triangle Example (`triangle.rs`)
+- WGSL shader code for vertex and fragment shaders
+- Render pipeline creation
+- Triangle geometry rendered using vertex indices
+- Pink colored triangle on blue background
 
 ## Customization
 
-The template renders a solid color (dark blue) to the screen. You can customize this by:
+The template provides a foundation that you can customize by:
 
 1. **Change Clear Color**: Modify the RGB values in the `render()` method
-2. **Add Shaders**: Create vertex and fragment shaders for custom rendering
+2. **Add Shaders**: Create vertex and fragment shaders (see triangle example)
 3. **Add Geometry**: Create buffers for vertices and indices
 4. **Add Textures**: Load and bind textures to your pipeline
+5. **Add Uniforms**: Create bind groups for passing data to shaders
 
 ## Dependencies
 
@@ -74,17 +89,19 @@ The template renders a solid color (dark blue) to the screen. You can customize 
 
 To extend this template:
 
-1. Add shader files (WGSL format)
-2. Create render pipelines with vertex and fragment shaders
-3. Add vertex buffers for drawing shapes
-4. Implement camera controls
-5. Add texture loading and sampling
+1. Add vertex buffers with custom geometry
+2. Implement camera controls and transformations
+3. Add texture loading and sampling
+4. Create bind groups for uniforms
+5. Implement lighting and materials
+6. Add compute shaders for GPU computations
 
 ## Resources
 
 - [wgpu Documentation](https://docs.rs/wgpu/)
 - [WebGPU Specification](https://www.w3.org/TR/webgpu/)
 - [Learn wgpu](https://sotrh.github.io/learn-wgpu/)
+- [WGSL Specification](https://www.w3.org/TR/WGSL/)
 
 ## License
 
